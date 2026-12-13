@@ -203,11 +203,7 @@ mod_survival_server <- function(id) {
           return(toast_error(file_type))
         }
 
-        if (grepl("\\.xlsx", input$upload$datapath)) {
-          data <- readxl::read_excel(input$upload$datapath)
-        } else {
-          data <- readr::read_csv(input$upload$datapath)
-        }
+        data <- read_upload_data(input$upload$datapath)
 
         # check that there is data (ie upload is not empty)
         num_rows <- try(check_data_not_empty(data), silent = TRUE)
