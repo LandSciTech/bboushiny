@@ -277,6 +277,13 @@ check_file_type <- function(x, ext = "csv") {
   invisible(x$name)
 }
 
+read_upload_data <- function(path) {
+  if (grepl("\\.xlsx", path)) {
+    return(readxl::read_excel(path, na = c("", "NA")))
+  }
+  readr::read_csv(path)
+}
+
 check_col_names <- function(template, upload_data) {
   template_colnames <- colnames(template)
   data_colnames <- colnames(upload_data)
